@@ -1,0 +1,101 @@
+#tefonix-app {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: flex-start;
+	gap: 40px;
+	padding: 40px 16px;
+	width: 100%;
+	box-sizing: border-box;
+}
+.tefonix-phone {
+	width: 300px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.tefonix-status {
+	padding: 8px 12px;
+	border-radius: var(--border-radius-large, 10px);
+	background: var(--color-background-dark);
+	font-weight: bold;
+	text-align: center;
+}
+.tefonix-status.ok { background: var(--color-success); color: #fff; }
+.tefonix-status.error { background: var(--color-error); color: #fff; }
+.tefonix-call-info { min-height: 1.4em; text-align: center; color: var(--color-main-text); font-weight: bold; }
+.tefonix-number-wrap { position: relative; }
+.tefonix-number {
+	width: 100% !important;
+	font-size: 22px !important;
+	text-align: center;
+	height: 52px !important;
+	box-sizing: border-box;
+}
+.tefonix-search {
+	position: absolute;
+	z-index: 10;
+	left: 0;
+	right: 0;
+	top: 54px;
+	max-height: 260px;
+	overflow-y: auto;
+	background: var(--color-main-background);
+	border: 1px solid var(--color-border);
+	border-radius: var(--border-radius-large, 10px);
+	box-shadow: 0 4px 12px var(--color-box-shadow);
+}
+.tefonix-search li {
+	padding: 8px 12px;
+	cursor: pointer;
+	display: flex;
+	flex-direction: column;
+}
+.tefonix-search li:hover, .tefonix-search li.active { background: var(--color-background-hover); }
+.tefonix-search .tefonix-sub { color: var(--color-text-maxcontrast); font-size: 13px; }
+.tefonix-keypad {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 8px;
+}
+.tefonix-key {
+	height: 56px;
+	font-size: 22px !important;
+	border-radius: 50% !important;
+}
+.tefonix-actions { display: flex; gap: 8px; }
+.tefonix-btn { flex: 1; height: 48px; font-size: 16px !important; }
+.tefonix-btn-call { background: var(--color-success) !important; color: #fff !important; }
+.tefonix-btn-hangup { background: var(--color-error) !important; color: #fff !important; }
+.tefonix-link {
+	background: none !important;
+	border: none !important;
+	color: var(--color-primary-element) !important;
+	text-decoration: underline;
+}
+.tefonix-history {
+	width: 380px;
+	max-width: 100%;
+	background: var(--color-main-background);
+	border-radius: var(--border-radius-large, 10px);
+	padding: 12px 16px;
+	box-sizing: border-box;
+}
+.tefonix-history-head { display: flex; justify-content: space-between; align-items: center; }
+.tefonix-history-head h2 { margin: 0; font-size: 18px; }
+.tefonix-history-list { margin-top: 8px; max-height: 520px; overflow-y: auto; }
+.tefonix-history-list li {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 4px;
+	border-bottom: 1px solid var(--color-border);
+	cursor: pointer;
+}
+.tefonix-history-list li:hover { background: var(--color-background-hover); }
+.tefonix-history-list .tefonix-dir { width: 22px; text-align: center; font-size: 18px; }
+.tefonix-history-list .tefonix-dir.missed, .tefonix-history-list .tefonix-dir.failed { color: var(--color-error); }
+.tefonix-history-list .tefonix-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.tefonix-history-list .tefonix-main span:first-child { font-weight: bold; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tefonix-history-list .tefonix-sub { color: var(--color-text-maxcontrast); font-size: 13px; }
+.tefonix-history-empty { color: var(--color-text-maxcontrast); padding: 12px 4px; }

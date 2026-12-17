@@ -1,0 +1,50 @@
+# Baut bei jedem veröffentlichten GitHub-Release das App-Archiv, hängt es an das
+# Release und lädt es in den Nextcloud App Store hoch.
+# Benötigte Secrets:
+#   APP_PRIVATE_KEY  – Inhalt von ~/.nextcloud/certificates/tefonix.key
+#   APPSTORE_TOKEN   – API-Token aus apps.nextcloud.com (Account → API-Token)
+name: App Store Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Archiv bauen
+        run: make appstore
+
+      - name: Archiv an GitHub-Release anhängen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" build/tefonix-*.tar.gz --clobber
+
+      - name: Signieren und in den App Store hochladen
+        env:
+          APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
+          APPSTORE_TOKEN: ${{ secrets.APPSTORE_TOKEN }}
+        run: |
+          ARCHIVE=$(ls build/tefonix-*.tar.gz)
+          NAME=$(basename "$ARCHIVE")
+          echo "$APP_PRIVATE_KEY" > /tmp/app.key
+          SIGNATURE=$(openssl dgst -sha512 -sign /tmp/app.key "$ARCHIVE" | openssl base64 -A)
+          rm /tmp/app.key
+          URL="https://github.com/${{ github.repository }}/releases/download/${{ github.event.release.tag_name }}/$NAME"
+          NIGHTLY=${{ github.event.release.prerelease }}
+          jq -n --arg d "$URL" --arg s "$SIGNATURE" --argjson n "$NIGHTLY" \
+            '{download: $d, signature: $s, nightly: $n}' > /tmp/payload.json
+          curl --fail-with-body -X POST https://apps.nextcloud.com/api/v1/apps/releases \
+            -H "Authorization: Token $APPSTORE_TOKEN" \
+            -H "Content-Type: application/json" \
+            --data @/tmp/payload.json

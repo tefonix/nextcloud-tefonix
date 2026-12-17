@@ -1,0 +1,19 @@
+# Lokale Test-Instanz: http://localhost:8080
+# Admin-Zugang über Umgebungsvariablen: NC_ADMIN_USER / NC_ADMIN_PASSWORD (z. B. in docker/.env)
+# Start:  cd docker && docker compose up -d
+# App aktivieren:  docker compose exec -u www-data app php occ app:enable tefonix
+# Hinweis: Mikrofonzugriff/WebRTC funktioniert im Browser nur über https oder localhost.
+services:
+  app:
+    image: nextcloud:latest
+    ports:
+      - "8080:80"
+    environment:
+      - SQLITE_DATABASE=nextcloud
+      - NEXTCLOUD_ADMIN_USER=${NC_ADMIN_USER:-admin}
+      - NEXTCLOUD_ADMIN_PASSWORD=${NC_ADMIN_PASSWORD:?Bitte NC_ADMIN_PASSWORD setzen}
+    volumes:
+      - nextcloud:/var/www/html
+      - ../:/var/www/html/custom_apps/tefonix
+volumes:
+  nextcloud:

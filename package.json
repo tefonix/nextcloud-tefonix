@@ -1,0 +1,18 @@
+{
+  "name": "tefonix",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Tefonix Phone – WebRTC-Softphone für Nextcloud",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "watch": "vite build --watch"
+  },
+  "dependencies": {
+    "sip.js": "^0.21.2"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  }
+}

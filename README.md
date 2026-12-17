@@ -5,12 +5,18 @@ an einem SIP-Server an – voreingestellt ist der WebRTC-Zugang von Tefonix
 ([Konto bestellen](https://tefonix.de/nextcloud/)), alternativ ein eigener SIP-Server mit WebRTC.
 Es nutzt SIP.js und ist unabhängig von Nextcloud Talk.
 
-## Funktionen (v0.1)
-- Wählen, Annehmen, Ablehnen, Auflegen, Stummschalten, DTMF
-- Browser-Benachrichtigung bei eingehenden Anrufen
-- Klick-zum-Anrufen: tel:-Links öffnen die App (`/apps/tefonix/?number=…`)
-- Admin-Einstellung: Tefonix (voreingestellt) oder eigener SIP-Server (WSS-URL, SIP-Domain)
-- Persönliche Einstellung: SIP-Benutzer und Passwort (verschlüsselt mit `ICrypto`)
+![Tefonix Phone](screenshots/phone.png)
+
+## Funktionen (v0.4)
+
+- Softphone im Browser (WebRTC, SIP über WSS) – Tefonix-Konto oder eigener SIP-Server
+- Telefon-Symbol in der Kopfzeile auf allen Nextcloud-Seiten, Anrufannahme per Hinweisfenster
+- Eigenes kleines Telefon-Fenster; es meldet sich immer nur ein Telefon pro Browser an
+- Klingelton, Auswahl von Mikrofon, Lautsprecher/Headset und Klingelgerät
+- Halten, Weiterleiten, Rückfrage und Verbinden, Anklopfen
+- Nextcloud-Status „Im Gespräch“ automatisch; bei „Nicht stören“ werden Anrufe abgewiesen
+- Administrator kann SIP-Zugangsdaten pro Benutzer hinterlegen (für Benutzer gesperrt)
+- Kontakte-Anbindung (Suche, Namensanzeige, „Anrufen“ im Kontaktmenü), Anrufliste
 
 ## Struktur
 ```
@@ -26,7 +32,7 @@ docker/         lokale Test-Instanz
 ## Entwickeln
 ```bash
 npm install
-npm run build          # oder: npm run watch
+npm run build   # baut js/tefonix-main.js und js/tefonix-header.js          # oder: npm run watch
 cd docker && docker compose up -d
 docker compose exec -u www-data app php occ app:enable tefonix
 ```

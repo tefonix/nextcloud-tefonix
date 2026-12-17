@@ -8,3 +8,4 @@ certificates/
 gateway/
 docker/.env
 .env
+js/tefonix-header.js

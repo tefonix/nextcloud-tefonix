@@ -59,6 +59,9 @@ class ConfigController extends Controller {
     #[NoAdminRequired]
     public function savePersonal(string $sipUser = '', string $sipPassword = ''): JSONResponse {
         $uid = $this->uid();
+        if ($this->config->getUserValue($uid, $this->appName, 'sip_managed', '') === '1') {
+            return new JSONResponse(['status' => 'error', 'message' => 'Ihr Telefonkonto wird vom Administrator verwaltet.'], Http::STATUS_FORBIDDEN);
+        }
         $this->config->setUserValue($uid, $this->appName, 'sip_user', trim($sipUser));
         if ($sipPassword !== '') {
             $this->config->setUserValue($uid, $this->appName, 'sip_password', $this->crypto->encrypt($sipPassword));

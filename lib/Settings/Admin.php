@@ -16,6 +16,7 @@ class Admin implements ISettings {
 
     public function getForm(): TemplateResponse {
         Util::addScript('tefonix', 'settings');
+        Util::addStyle('tefonix', 'settings');
         return new TemplateResponse('tefonix', 'settings-admin', [
             'provider' => $this->settings->getProvider(),
             'wssUrl' => $this->settings->getCustomWssUrl(),

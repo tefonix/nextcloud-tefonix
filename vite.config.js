@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 
+// Telefon (src/main.js) -> js/tefonix-main.js
 export default defineConfig({
 	build: {
 		outDir: 'js',

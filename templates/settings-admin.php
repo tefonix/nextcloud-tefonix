@@ -36,4 +36,19 @@ $isCustom = $_['provider'] === 'custom';
 
     <button id="tefonix-admin-save" class="primary">Speichern</button>
     <span id="tefonix-admin-msg" class="msg"></span>
+
+    <h3 style="margin-top: 32px">Benutzer</h3>
+    <p class="settings-hint">
+        Tragen Sie hier für jeden Benutzer die SIP-Zugangsdaten (Nebenstelle) ein. So eingerichtete Benutzer
+        sehen nur ihre Nebenstelle und können die Daten nicht selbst ändern. Leeres Passwortfeld = bisheriges Passwort behalten.
+    </p>
+    <p>
+        <input id="tefonix-user-search" type="search" style="width: 300px" placeholder="Benutzer suchen …" autocomplete="off">
+    </p>
+    <table id="tefonix-users" class="tefonix-users">
+        <thead>
+            <tr><th>Benutzer</th><th>SIP-Benutzer</th><th>SIP-Passwort</th><th></th></tr>
+        </thead>
+        <tbody></tbody>
+    </table>
 </div>

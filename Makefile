@@ -20,9 +20,9 @@ appstore: build
 	tar -cf - \
 		--exclude=./$(build_dir) --exclude=./node_modules --exclude=./src \
 		--exclude=./.git --exclude=./.github --exclude=./docker --exclude=./gateway \
-		--exclude=./certificates \
+		--exclude=./certificates --exclude=./screenshots \
 		--exclude=./package.json --exclude=./package-lock.json \
-		--exclude=./vite.config.js --exclude=./Makefile --exclude=./.gitignore \
+		--exclude=./vite.config.js --exclude=./vite.header.config.js --exclude=./Makefile --exclude=./.gitignore \
 		. | tar -xf - -C $(build_dir)/$(app_name)
 	tar -czf $(archive) --owner=0 --group=0 --mode=u=rwX,go=rX -C $(build_dir) $(app_name)
 	@echo "Archiv: $(archive)"

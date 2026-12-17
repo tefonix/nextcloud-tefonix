@@ -8,6 +8,8 @@ return [
         ['name' => 'config#get', 'url' => '/api/config', 'verb' => 'GET'],
         ['name' => 'config#savePersonal', 'url' => '/api/personal', 'verb' => 'POST'],
         ['name' => 'config#saveAdmin', 'url' => '/api/admin', 'verb' => 'POST'],
+        ['name' => 'adminUser#index', 'url' => '/api/admin/users', 'verb' => 'GET'],
+        ['name' => 'adminUser#save', 'url' => '/api/admin/users', 'verb' => 'POST'],
         ['name' => 'contact#search', 'url' => '/api/contacts/search', 'verb' => 'GET'],
         ['name' => 'contact#lookup', 'url' => '/api/contacts/lookup', 'verb' => 'GET'],
         ['name' => 'call#index', 'url' => '/api/calls', 'verb' => 'GET'],

@@ -1,0 +1,7 @@
+.tefonix-users { border-collapse: collapse; margin-top: 8px; min-width: 640px; }
+.tefonix-users th { text-align: left; font-weight: bold; padding: 6px 8px; border-bottom: 1px solid var(--color-border); }
+.tefonix-users td { padding: 6px 8px; border-bottom: 1px solid var(--color-border); vertical-align: middle; }
+.tefonix-users input { width: 180px; margin: 0; }
+.tefonix-users .tefonix-uid { color: var(--color-text-maxcontrast); font-size: 12px; }
+.tefonix-users .tefonix-row-msg { margin-left: 6px; color: var(--color-text-maxcontrast); }
+.tefonix-users button { margin: 0 4px 0 0; }

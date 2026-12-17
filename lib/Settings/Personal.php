@@ -8,6 +8,8 @@ use OCA\Tefonix\AppInfo\Application;
 use OCA\Tefonix\Service\SettingsService;
 use OCP\AppFramework\Http\TemplateResponse;
 use OCP\IConfig;
+use OCP\IGroupManager;
+use OCP\IURLGenerator;
 use OCP\IUserSession;
 use OCP\Settings\ISettings;
 use OCP\Util;
@@ -17,6 +19,8 @@ class Personal implements ISettings {
         private IConfig $config,
         private IUserSession $userSession,
         private SettingsService $settings,
+        private IGroupManager $groupManager,
+        private IURLGenerator $urlGenerator,
     ) {
     }
 
@@ -28,6 +32,12 @@ class Personal implements ISettings {
             'hasPassword' => $this->config->getUserValue($uid, 'tefonix', 'sip_password', '') !== '',
             'provider' => $this->settings->getProvider(),
             'orderUrl' => Application::TEFONIX_ORDER_URL,
+            'managed' => $this->config->getUserValue($uid, 'tefonix', 'sip_managed', '') === '1',
+            'isAdmin' => $uid !== '' && $this->groupManager->isAdmin($uid),
+            'adminUrl' => $this->urlGenerator->linkToRoute('settings.AdminSettings.index', ['section' => 'tefonix']),
+            'serverLabel' => $this->settings->getProvider() === SettingsService::PROVIDER_CUSTOM
+                ? $this->settings->getCustomSipDomain()
+                : 'Tefonix',
         ]);
     }
 

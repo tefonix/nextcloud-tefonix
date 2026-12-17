@@ -40,6 +40,86 @@
 			})
 		}
 
+		// ---- Admin: SIP-Zugangsdaten je Benutzer ----
+		var userTable = document.getElementById('tefonix-users')
+		if (userTable) {
+			var tbody = userTable.querySelector('tbody')
+			var searchInput = document.getElementById('tefonix-user-search')
+			var searchTimer = null
+
+			var request = function (method, path, data) {
+				return fetch(OC.generateUrl('/apps/tefonix' + path), {
+					method: method,
+					headers: { 'Content-Type': 'application/json', requesttoken: OC.requestToken },
+					body: data ? JSON.stringify(data) : undefined,
+				}).then(function (r) {
+					return r.json().then(function (j) { return { ok: r.ok, body: j } })
+				})
+			}
+
+			var el = function (tag, props, children) {
+				var e = document.createElement(tag)
+				Object.keys(props || {}).forEach(function (k) { e[k] = props[k] })
+				;(children || []).forEach(function (c) { e.append(c) })
+				return e
+			}
+
+			var renderRow = function (u) {
+				var tr = el('tr')
+				var userCell = el('td', {}, [el('div', { textContent: u.displayName }), el('div', { className: 'tefonix-uid', textContent: u.uid })])
+				var sipInput = el('input', { type: 'text', value: u.sipUser, placeholder: 'z. B. 1001', autocomplete: 'off' })
+				var pwInput = el('input', { type: 'password', placeholder: u.hasPassword ? '•••••••• (gespeichert)' : 'Passwort', autocomplete: 'new-password' })
+				var msg = el('span', { className: 'tefonix-row-msg' })
+				var saveBtn = el('button', { textContent: 'Speichern', className: 'primary' })
+				var removeBtn = el('button', { textContent: 'Entfernen', hidden: !u.sipUser })
+
+				saveBtn.addEventListener('click', function () {
+					msg.textContent = 'Speichere …'
+					request('POST', '/api/admin/users', { uid: u.uid, sipUser: sipInput.value, sipPassword: pwInput.value }).then(function (res) {
+						if (!res.ok) { msg.textContent = res.body.message || 'Fehler'; return }
+						pwInput.value = ''
+						pwInput.placeholder = '•••••••• (gespeichert)'
+						removeBtn.hidden = false
+						msg.textContent = 'Gespeichert'
+					}).catch(function () { msg.textContent = 'Fehler' })
+				})
+				removeBtn.addEventListener('click', function () {
+					if (!window.confirm('SIP-Zugangsdaten von ' + u.displayName + ' entfernen?')) return
+					request('POST', '/api/admin/users', { uid: u.uid, remove: true }).then(function (res) {
+						if (!res.ok) { msg.textContent = res.body.message || 'Fehler'; return }
+						sipInput.value = ''
+						pwInput.value = ''
+						pwInput.placeholder = 'Passwort'
+						removeBtn.hidden = true
+						msg.textContent = 'Entfernt'
+					})
+				})
+
+				tr.append(userCell, el('td', {}, [sipInput]), el('td', {}, [pwInput]), el('td', {}, [saveBtn, removeBtn, msg]))
+				return tr
+			}
+
+			var loadUsers = function () {
+				var term = searchInput.value || ''
+				fetch(OC.generateUrl('/apps/tefonix/api/admin/users') + '?search=' + encodeURIComponent(term), {
+					headers: { requesttoken: OC.requestToken },
+				}).then(function (r) { return r.json() }).then(function (users) {
+					tbody.replaceChildren()
+					if (!users.length) {
+						tbody.append(el('tr', {}, [el('td', { colSpan: 4, textContent: 'Keine Benutzer gefunden.' })]))
+						return
+					}
+					users.forEach(function (u) { tbody.append(renderRow(u)) })
+				})
+			}
+
+			searchInput.addEventListener('input', function () {
+				clearTimeout(searchTimer)
+				searchTimer = setTimeout(loadUsers, 300)
+			})
+			loadUsers()
+		}
+
 		var personalBtn = document.getElementById('tefonix-personal-save')
 		if (personalBtn) {
 			personalBtn.addEventListener('click', function () {

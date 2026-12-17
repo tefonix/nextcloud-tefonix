@@ -28,7 +28,14 @@ class PageController extends Controller {
         Util::addScript($this->appName, 'tefonix-main');
         Util::addStyle($this->appName, 'main');
 
-        $response = new TemplateResponse($this->appName, 'main');
+        // ?popup=1: eigenes kleines Telefon-Fenster ohne Nextcloud-Kopfzeile
+        $popup = $this->request->getParam('popup') === '1';
+        $response = new TemplateResponse(
+            $this->appName,
+            'main',
+            ['popup' => $popup],
+            $popup ? TemplateResponse::RENDER_AS_BASE : TemplateResponse::RENDER_AS_USER,
+        );
 
         // WebSocket-Verbindung zum SIP-Server (WSS) erlauben
         $csp = new ContentSecurityPolicy();

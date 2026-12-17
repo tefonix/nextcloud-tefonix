@@ -99,3 +99,82 @@
 .tefonix-history-list .tefonix-main span:first-child { font-weight: bold; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tefonix-history-list .tefonix-sub { color: var(--color-text-maxcontrast); font-size: 13px; }
 .tefonix-history-empty { color: var(--color-text-maxcontrast); padding: 12px 4px; }
+
+/* ---- 0.4: mehrere Gespräche, Geräte, Pop-up ---- */
+.tefonix-remote {
+	padding: 8px 12px;
+	border-radius: var(--border-radius-large, 10px);
+	background: var(--color-primary-element-light);
+	font-size: 13px;
+	text-align: center;
+}
+.tefonix-calls { display: flex; flex-direction: column; gap: 8px; }
+.tefonix-callrow {
+	display: flex; flex-direction: column; gap: 6px;
+	padding: 10px; border-radius: var(--border-radius-large, 10px);
+	background: var(--color-background-hover);
+}
+.tefonix-callrow.ringing { outline: 2px solid var(--color-success); animation: tefonix-pulse 1.2s infinite; }
+.tefonix-callrow.held { opacity: .7; }
+@keyframes tefonix-pulse { 50% { outline-color: transparent; } }
+.tefonix-callrow .tefonix-main { display: flex; flex-direction: column; }
+.tefonix-callrow .tefonix-main span:first-child { font-weight: bold; font-size: 16px; }
+.tefonix-callrow .tefonix-sub { color: var(--color-text-maxcontrast); font-size: 13px; }
+.tefonix-callbtns { display: flex; gap: 6px; flex-wrap: wrap; }
+.tefonix-btn-small { margin: 0 !important; min-height: 34px; padding: 0 12px !important; }
+.tefonix-btn-small.call { background: var(--color-success) !important; color: #fff !important; }
+.tefonix-btn-small.hangup { background: var(--color-error) !important; color: #fff !important; }
+.tefonix-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; }
+.tefonix-devices { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: var(--border-radius-large, 10px); background: var(--color-background-hover); }
+.tefonix-devices label { display: flex; flex-direction: column; font-size: 13px; gap: 2px; }
+.tefonix-devices select {
+	width: 100%; margin: 0; min-height: 36px; padding: 4px 8px;
+	color: var(--color-main-text); background-color: var(--color-main-background);
+	border: 2px solid var(--color-border-maxcontrast); border-radius: var(--border-radius-large, 10px);
+	font-size: 14px; appearance: auto;
+}
+.tefonix-devices select option { color: var(--color-main-text); background: var(--color-main-background); }
+.tefonix-dev-hint { font-size: 12px; color: var(--color-text-maxcontrast); margin: 0; }
+
+/* Eigenes Telefon-Fenster: oben Status und Gespräche, darunter Reiter */
+body:has(#tefonix-app.tefonix-popup) { overflow: hidden; background: var(--color-main-background); }
+#tefonix-app.tefonix-popup {
+	flex-direction: column; flex-wrap: nowrap; align-items: stretch;
+	height: 100vh; padding: 12px; gap: 10px; overflow: hidden;
+}
+#tefonix-app.tefonix-popup .tefonix-phone { width: 100%; gap: 10px; min-height: 0; overflow-y: auto; flex: 1 1 auto; }
+#tefonix-app.tefonix-popup.tab-history .tefonix-phone { flex: 0 0 auto; max-height: 55vh; }
+#tefonix-app.tefonix-popup.tab-dial .tefonix-history { display: none; }
+#tefonix-app.tefonix-popup.tab-history .tefonix-dialpart { display: none !important; }
+#tefonix-app.tefonix-popup .tefonix-history {
+	width: 100%; padding: 0; flex: 1 1 auto; min-height: 0;
+	display: flex; flex-direction: column;
+}
+#tefonix-app.tefonix-popup .tefonix-history-list { flex: 1 1 auto; max-height: none; min-height: 0; overflow-y: auto; margin-top: 4px; }
+#tefonix-app.tefonix-popup .tefonix-key { height: 46px; font-size: 20px !important; }
+#tefonix-app.tefonix-popup .tefonix-keypad { gap: 6px; }
+#tefonix-app.tefonix-popup .tefonix-btn { height: 42px; }
+#tefonix-app.tefonix-popup .tefonix-status { padding: 6px 10px; }
+#tefonix-app.tefonix-popup .tefonix-call-info:empty { display: none; }
+.tefonix-tabs { display: flex; gap: 4px; padding: 3px; border-radius: var(--border-radius-large, 10px); background: var(--color-background-dark); }
+.tefonix-tab {
+	flex: 1; margin: 0 !important; min-height: 34px; border: none !important;
+	background: transparent !important; color: var(--color-text-maxcontrast) !important; font-weight: bold;
+}
+.tefonix-tab.active { background: var(--color-main-background) !important; color: var(--color-main-text) !important; box-shadow: 0 1px 3px var(--color-box-shadow); }
+#tefonix-app [hidden] { display: none !important; }
+
+/* Rückfrage */
+.tefonix-consult-title {
+	display: flex; flex-direction: column; gap: 2px; text-align: center;
+	padding: 8px 12px; border-radius: var(--border-radius-large, 10px);
+	background: var(--color-primary-element-light); font-size: 13px;
+}
+.tefonix-consult-title strong { font-size: 15px; }
+.tefonix-consult-mode .tefonix-number { border-color: var(--color-primary-element) !important; box-shadow: 0 0 0 2px var(--color-primary-element-light); }
+.tefonix-keypad-hint { margin: 0; text-align: center; font-size: 12px; color: var(--color-text-maxcontrast); }
+
+/* Konferenz */
+.tefonix-incall { flex-wrap: wrap; }
+.tefonix-btn-conf { background: var(--color-primary-element) !important; color: var(--color-primary-element-text) !important; }
+.tefonix-btn-conf.active { background: var(--color-warning, #e9a100) !important; color: #000 !important; }

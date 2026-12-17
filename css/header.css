@@ -1,0 +1,59 @@
+/* hidden-Attribut muss Vorrang vor display:flex haben */
+.tefonix-hdr-panel[hidden], .tefonix-toast[hidden] { display: none !important; }
+
+.tefonix-hdr { position: relative; display: flex; align-items: center; height: var(--header-height, 50px); }
+.tefonix-hdr-btn {
+	position: relative;
+	width: 44px; height: 44px; min-height: 44px;
+	display: flex; align-items: center; justify-content: center;
+	background: transparent !important; border: none !important; margin: 0 !important; padding: 0 !important;
+	color: var(--color-background-plain-text, #fff) !important;
+	opacity: .85; cursor: pointer;
+}
+.tefonix-hdr-btn:hover, .tefonix-hdr-btn:focus-visible { opacity: 1; }
+.tefonix-hdr-btn svg { display: block; }
+.tefonix-hdr-dot {
+	position: absolute; right: 8px; top: 9px;
+	width: 8px; height: 8px; border-radius: 50%;
+	box-shadow: 0 0 0 1.5px rgba(0, 0, 0, .35);
+	background: #999;
+}
+.tefonix-hdr-dot.ok { background: #2fb130; }
+.tefonix-hdr-dot.busy { background: #e9a100; }
+.tefonix-hdr-dot.error { background: #e9322d; }
+.tefonix-hdr-dot.ringing { background: #2fb130; animation: tefonix-blink 0.8s infinite; }
+@keyframes tefonix-blink { 50% { opacity: .2; } }
+
+.tefonix-hdr-panel {
+	position: absolute; top: calc(var(--header-height, 50px) - 4px); right: 0; z-index: 2000;
+	width: 320px; padding: 12px;
+	background: var(--color-main-background); color: var(--color-main-text);
+	border-radius: var(--border-radius-large, 10px);
+	box-shadow: 0 4px 16px var(--color-box-shadow);
+	display: flex; flex-direction: column; gap: 10px;
+}
+.tefonix-hdr-status { font-weight: bold; }
+.tefonix-hdr-status.ok { color: var(--color-success-text, #2d7b41); }
+.tefonix-hdr-status.error { color: var(--color-error-text, #c9302c); }
+.tefonix-hdr-call { display: flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: 8px; background: var(--color-background-hover); }
+.tefonix-hdr-callinfo { display: flex; flex-direction: column; }
+.tefonix-hdr-sub { color: var(--color-text-maxcontrast); font-size: 13px; }
+.tefonix-hdr-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.tefonix-hdr-action { margin: 0 !important; min-height: 34px; padding: 0 12px !important; }
+.tefonix-hdr-action.call { background: var(--color-success) !important; color: #fff !important; border-color: transparent !important; }
+.tefonix-hdr-action.hangup { background: var(--color-error) !important; color: #fff !important; border-color: transparent !important; }
+.tefonix-hdr-action.primary { background: var(--color-primary-element) !important; color: var(--color-primary-element-text) !important; }
+.tefonix-hdr-dial { display: flex; gap: 6px; }
+.tefonix-hdr-dial input { flex: 1; margin: 0 !important; }
+
+.tefonix-toast {
+	position: fixed; right: 20px; bottom: 20px; z-index: 10000;
+	width: 300px; padding: 14px 16px;
+	background: var(--color-main-background); color: var(--color-main-text);
+	border-radius: var(--border-radius-large, 10px);
+	border-left: 5px solid var(--color-success, #2fb130);
+	box-shadow: 0 6px 24px var(--color-box-shadow);
+	display: flex; flex-direction: column; gap: 8px;
+}
+.tefonix-toast-title { font-weight: bold; color: var(--color-success-text, #2d7b41); }
+.tefonix-toast-who { font-size: 16px; }

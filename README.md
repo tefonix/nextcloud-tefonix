@@ -13,7 +13,7 @@ Es nutzt SIP.js und ist unabhängig von Nextcloud Talk.
 - Telefon-Symbol in der Kopfzeile auf allen Nextcloud-Seiten, Anrufannahme per Hinweisfenster
 - Eigenes kleines Telefon-Fenster; es meldet sich immer nur ein Telefon pro Browser an
 - Klingelton, Auswahl von Mikrofon, Lautsprecher/Headset und Klingelgerät
-- Halten, Weiterleiten, Rückfrage und Verbinden, Anklopfen
+- Halten, Rückfrage, Anklopfen und Konferenz mit mehreren Teilnehmern (Mischung im Browser)
 - Nextcloud-Status „Im Gespräch“ automatisch; bei „Nicht stören“ werden Anrufe abgewiesen
 - Administrator kann SIP-Zugangsdaten pro Benutzer hinterlegen (für Benutzer gesperrt)
 - Kontakte-Anbindung (Suche, Namensanzeige, „Anrufen“ im Kontaktmenü), Anrufliste
@@ -62,7 +62,11 @@ ICE/STUN (bzw. TURN). Mikrofonzugriff im Browser gibt es nur über HTTPS oder lo
    apps.nextcloud.com → „Upload app release“ die URL und die Signatur eintragen.
 
 ## Nächste Schritte (Ideen)
-- Integration in Nextcloud Kontakte (Anrufer-Namen, Anrufbutton)
+- **Konferenz-Bridge für Nextcloud Talk:** Telefon-Teilnehmer wählen sich per Rufnummer und PIN in
+  eine Telefonkonferenz ein; ein Bridge-Dienst verbindet diese Konferenz mit einem Talk-Anruf.
+  Gesteuert über einen Talk-Bot, der pro Unterhaltung aktiviert wird (`/telefon`, `/telefon aus`).
+- Weiterleiten und Verbinden (Übergabe ohne Rückfrage bzw. nach Rückfrage) mit Telefonanlagen,
+  die SIP REFER unterstützen
 - Anrufliste, Voicemail und eFax als Dateien in Nextcloud
 - Tefonix-SSO statt manueller SIP-Zugangsdaten
 - Übersetzungen (l10n), Vue-Oberfläche mit @nextcloud/vue
